@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placar Live TikTok</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Container ajustado para fundo.jpg */
+        .live-container {
+            position: relative;
+            width: 100vw;
+            max-width: 450px;
+            height: 100vh;
+            max-height: 800px;
+            background-image: url('fundo.jpg');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.9);
+        }
+
+        /* POSICIONAMENTO DOS NÚMEROS DO PLACAR */
+        .score-display {
+            position: absolute;
+            top: 48.2%;
+            font-size: 32px;
+            font-weight: 900;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 80px;
+            text-align: center;
+        }
+
+        #scoreLula {
+            left: 21%;
+            color: #ff3333;
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.7);
+        }
+
+        #scoreFlavio {
+            right: 21%;
+            color: #3385ff;
+            text-shadow: 0 0 10px rgba(51, 133, 255, 0.7);
+        }
+
+        /* ÁREAS CLICÁVEIS INVISÍVEIS */
+        .click-area {
+            position: absolute;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0); /* Transparente */
+            border-radius: 12px;
+            transition: background 0.1s ease;
+            z-index: 20;
+        }
+
+        .click-area:active {
+            background: rgba(255, 255, 255, 0.15); /* Efeito visual ao clicar */
+        }
+
+        /* Posições exatas dos 4 botões e do zerar */
+        .btn-rosa-vermelha {
+            top: 55%;
+            left: 13.5%;
+            width: 35%;
+            height: 15.2%;
+        }
+
+        .btn-rosa-branca {
+            top: 55%;
+            right: 13.5%;
+            width: 35%;
+            height: 15.2%;
+        }
+
+        .btn-galaxia {
+            top: 71.2%;
+            left: 13.5%;
+            width: 35%;
+            height: 17%;
+        }
+
+        .btn-pianista {
+            top: 71.2%;
+            right: 13.5%;
+            width: 35%;
+            height: 17%;
+        }
+
+        .btn-reset {
+            top: 89.8%;
+            left: 13.5%;
+            width: 73%;
+            height: 4.5%;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="live-container">
+
+        <div class="score-display" id="scoreLula">0</div>
+        <div class="score-display" id="scoreFlavio">0</div>
+
+        <div class="click-area btn-rosa-vermelha" onclick="addPoints('lula', 1)"></div>
+        <div class="click-area btn-rosa-branca" onclick="addPoints('flavio', 1)"></div>
+        <div class="click-area btn-galaxia" onclick="addPoints('lula', 1000)"></div>
+        <div class="click-area btn-pianista" onclick="addPoints('flavio', 1000)"></div>
+        
+        <div class="click-area btn-reset" onclick="resetScores()"></div>
+
+    </div>
+
+    <script>
+        let scoreLula = 0;
+        let scoreFlavio = 0;
+
+        function addPoints(candidate, points) {
+            if (candidate === 'lula') {
+                scoreLula += points;
+                document.getElementById('scoreLula').innerText = scoreLula.toLocaleString('pt-BR');
+            } else if (candidate === 'flavio') {
+                scoreFlavio += points;
+                document.getElementById('scoreFlavio').innerText = scoreFlavio.toLocaleString('pt-BR');
+            }
+        }
+
+        function resetScores() {
+            scoreLula = 0;
+            scoreFlavio = 0;
+            document.getElementById('scoreLula').innerText = '0';
+            document.getElementById('scoreFlavio').innerText = '0';
+        }
+    </script>
+
+</body>
+</html>
